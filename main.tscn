@@ -1,0 +1,35 @@
+[gd_scene load_steps=4 format=3 uid="uid://c70l3dcopch2s"]
+
+[ext_resource type="Script" uid="uid://cfiuvbfje02j" path="res://player.gd" id="1_ig7tw"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_ig7tw"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_0xm2m"]
+
+[node name="Main" type="Node3D"]
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.9659258, 0.25881904, 0, -0.25881904, 0.9659258, 0, 2, 14.335)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Camera3D"]
+transform = Transform3D(-0.7378024, -0.54846835, 0.39348453, 0.071719326, 0.5159319, 0.8536221, -0.671196, 0.65802497, -0.34132025, -13.444275, 10.120634, 2.7118168)
+shadow_enabled = true
+
+[node name="CSGBox3D" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+size = Vector3(20, 1, 20)
+
+[node name="Player" type="CharacterBody3D" parent="CSGBox3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.70355666, 0)
+script = ExtResource("1_ig7tw")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="CSGBox3D/Player"]
+mesh = SubResource("BoxMesh_ig7tw")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CSGBox3D/Player"]
+shape = SubResource("CapsuleShape3D_0xm2m")
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="CSGBox3D"]
+transform = Transform3D(-0.6105046, 0, 0.7920126, 0, 0.9999999, 0, -0.7920125, 0, -0.6105046, 8.6123905, 5.8527074, -6.08595)
+radius = 0.47021484
+height = 10.684082
